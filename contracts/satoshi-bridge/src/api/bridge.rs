@@ -31,10 +31,6 @@ impl Contract {
         let transaction = bytes_to_btc_transaction(&tx_bytes);
         let deposit_amount = transaction.output[vout].value.to_sat() as u128;
         require!(deposit_amount > 0, "Invalid deposit_amount");
-        require!(
-            transaction.lock_time == LockTime::ZERO,
-            "Tx with a non-zero lock_time are not supported."
-        );
         let deposit_address = self.generate_btc_p2wpkh_address(&path);
         let deposit_address_script_pubkey = deposit_address.script_pubkey();
         require!(

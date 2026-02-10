@@ -1,5 +1,8 @@
 # Release Notes
 
+### Version 0.5.1
+1. remove lock_time validation for BTC transactions
+
 ### Version 0.5.0
 1. fix audit recommendation.
 
